@@ -1,0 +1,5 @@
+CLASS zbp_i_gateentry_hdr DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_gateentry_hdr.
+ENDCLASS.
+
+CLASS zbp_i_gateentry_hdr IMPLEMENTATION.
+ENDCLASS.

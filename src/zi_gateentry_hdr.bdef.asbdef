@@ -1,0 +1,28 @@
+managed implementation in class zbp_i_gateentry_hdr unique;
+strict ( 2 );
+
+define behavior for ZI_GATEENTRY_hdr  alias _ADV_HEAD//alias <alias_name>
+persistent table ztgate_hdr
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+//  field ( numbering : managed, readonly ) Zgate;
+//  field ( readonly ) Zgate;
+  association _ADV_item { create; }
+}
+
+define behavior for ZI_GATEENTRY_ITM alias _ADV_item//alias <alias_name>
+persistent table ztgate_item
+lock dependent by _ADV_HEAD
+authorization dependent by _ADV_HEAD
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) Zgate; //, Ebeln, Ebelp;
+  association _ADV_HEAD;
+}
